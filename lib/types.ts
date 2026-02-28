@@ -4,6 +4,7 @@ export type SessionStatus = "clarifying" | "researching" | "completed" | "error"
 // Research session (maps to Supabase table)
 export interface ResearchSession {
   id: string;
+  user_id: string;
   subject: string;
   clarification_answers: ClarificationAnswers | null;
   status: SessionStatus;

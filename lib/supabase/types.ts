@@ -5,6 +5,7 @@ export interface Database {
       research_sessions: {
         Row: {
           id: string;
+          user_id: string;
           subject: string;
           clarification_answers: Record<string, string> | null;
           status: string;
@@ -15,6 +16,7 @@ export interface Database {
         };
         Insert: {
           id?: string;
+          user_id: string;
           subject: string;
           clarification_answers?: Record<string, string> | null;
           status?: string;

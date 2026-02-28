@@ -13,6 +13,7 @@ import SearchInput from "@/components/SearchInput";
 import ClarificationPanel from "@/components/ClarificationPanel";
 import ResearchProgress from "@/components/ResearchProgress";
 import ResultsDashboard from "@/components/ResultsDashboard";
+import { UserButton } from "@clerk/nextjs";
 
 type AppState = "search" | "clarifying" | "researching" | "completed" | "error";
 
@@ -203,14 +204,23 @@ export default function Home() {
             <span className="text-zinc-200 font-semibold">YT Research Agent</span>
           </button>
 
-          {appState !== "search" && (
-            <button
-              onClick={handleReset}
-              className="text-zinc-500 hover:text-zinc-300 text-sm transition-colors"
-            >
-              New Search
-            </button>
-          )}
+          <div className="flex items-center gap-4">
+            {appState !== "search" && (
+              <button
+                onClick={handleReset}
+                className="text-zinc-500 hover:text-zinc-300 text-sm transition-colors"
+              >
+                New Search
+              </button>
+            )}
+            <UserButton
+              appearance={{
+                elements: {
+                  avatarBox: "w-8 h-8",
+                },
+              }}
+            />
+          </div>
         </div>
       </header>
 

@@ -1,6 +1,7 @@
 -- Research Sessions
 create table if not exists research_sessions (
   id uuid primary key default gen_random_uuid(),
+  user_id text not null,
   subject text not null,
   clarification_answers jsonb,
   status text not null default 'clarifying',
@@ -41,6 +42,7 @@ create table if not exists video_timestamps (
 );
 
 -- Indexes
+create index if not exists idx_sessions_user on research_sessions(user_id);
 create index if not exists idx_videos_session on research_videos(session_id);
 create index if not exists idx_timestamps_video on video_timestamps(video_id);
 
